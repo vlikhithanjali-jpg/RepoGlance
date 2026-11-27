@@ -142,13 +142,3 @@ Open your browser at `http://localhost:3000`.
 
 ---
 
-## 🎓 College Viva & Interview Guide
-
-### Q1: Why use dynamic weight rescaling instead of filling missing metrics with zero?
-> **Answer:** Filling missing metrics with zero artificially penalizes repositories where data is unavailable (e.g., if issue tracking is disabled or closed issue count is rate-limited). By dynamically rescaling the active weights ($\sum w_i = 1.0$), the score accurately reflects the dimensions that *can* be verified without introducing synthetic bias.
-
-### Q2: How does the Chrome Extension handle single-page navigation on GitHub?
-> **Answer:** GitHub uses Turbo / pjax for soft page transitions without full browser reloads. RepoGlance listens to `turbo:load`, `pjax:end`, and `popstate` events to re-extract the repository slug and refresh the scorecard seamlessly.
-
-### Q3: How are unauthenticated GitHub API rate limits handled?
-> **Answer:** GitHub's public REST API allows 60 unauthenticated requests per hour per IP. RepoGlance handles HTTP 403 responses by displaying the reset time, falling back to cached local dataset benchmarks, and caching browser extension queries in `chrome.storage.local` for 6 hours.
