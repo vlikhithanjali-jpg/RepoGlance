@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>RepoGlance</title>
+  <style>
+    body {
+      width: 340px;
+      margin: 0;
+      padding: 16px;
+      background: #0b0f19;
+      color: #e2e8f0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .logo {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: white;
+      font-size: 14px;
+    }
+    .title {
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .tagline {
+      font-size: 11px;
+      color: #94a3b8;
+    }
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid #1e294b;
+      background: #0f172a;
+      color: white;
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+    input:focus {
+      outline: none;
+      border-color: #8b5cf6;
+    }
+    button.primary-btn {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: none;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: white;
+      font-weight: 600;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    button.primary-btn:hover {
+      opacity: 0.9;
+    }
+    .demo-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0 10px 0;
+    }
+    .pill {
+      font-size: 10px;
+      background: #1e293b;
+      color: #94a3b8;
+      border: 1px solid #334155;
+      padding: 3px 8px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .pill:hover {
+      background: #3b82f6;
+      color: white;
+      border-color: #3b82f6;
+    }
+    .result {
+      margin-top: 12px;
+      padding: 10px;
+      border-radius: 8px;
+      background: #0f172a;
+      border: 1px solid #1e294b;
+      display: none;
+    }
+    .token-toggle {
+      font-size: 10px;
+      color: #64748b;
+      cursor: pointer;
+      margin-top: 10px;
+      text-decoration: underline;
+      display: block;
+      text-align: right;
+    }
+    .token-section {
+      display: none;
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed #1e293b;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">RG</div>
+    <div>
+      <div class="title">RepoGlance</div>
+      <div class="tagline">Repository Health & Complexity</div>
+    </div>
+  </div>
+
+  <input type="text" id="repoInput" placeholder="owner/repo (e.g. facebook/react)">
+  
+  <div class="demo-pills">
+    <span style="font-size:10px; color:#64748b; line-height:20px;">Quick Demo:</span>
+    <span class="pill" data-repo="facebook/react">react</span>
+    <span class="pill" data-repo="freeCodeCamp/freeCodeCamp">freeCodeCamp</span>
+    <span class="pill" data-repo="tensorflow/tensorflow">tensorflow</span>
+    <span class="pill" data-repo="vuejs/vue">vue</span>
+  </div>
+
+  <button id="checkBtn" class="primary-btn">Check Health Grade</button>
+
+  <div id="result" class="result">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+      <span id="repoName" style="font-weight:bold; font-size:12px;"></span>
+      <span id="repoGrade" style="padding:2px 8px; border-radius:12px; font-weight:bold; font-size:11px;"></span>
+    </div>
+    <div id="repoStats" style="font-size:11px; color:#94a3b8; line-height:1.5;"></div>
+  </div>
+
+  <span id="tokenToggle" class="token-toggle">⚙️ Configure GitHub Token</span>
+  <div id="tokenSection" class="token-section">
+    <input type="password" id="tokenInput" placeholder="Personal Access Token (for 5k req/hr)">
+    <button id="saveTokenBtn" style="width:100%; padding:5px; font-size:11px; background:#1e293b; color:#e2e8f0; border:1px solid #334155; border-radius:6px; cursor:pointer;">Save Token</button>
+    <div id="tokenStatus" style="font-size:10px; color:#22c55e; margin-top:4px; display:none;">Token saved!</div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

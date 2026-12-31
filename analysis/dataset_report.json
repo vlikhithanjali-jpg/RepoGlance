@@ -1,0 +1,35 @@
+{
+  "summary": {
+    "totalRepos": 92,
+    "avgStars": 156066.5,
+    "medianStars": 126006.5,
+    "totalForks": 2397893,
+    "avgForks": 26064.1,
+    "archivedRepos": 0
+  },
+  "topLanguages": {
+    "TypeScript": 15,
+    "Python": 15,
+    "Not Specified": 12,
+    "JavaScript": 12,
+    "C++": 5,
+    "Go": 5,
+    "Java": 4,
+    "Rust": 4,
+    "HTML": 3,
+    "Shell": 3
+  },
+  "sizeStats": {
+    "mean_kb": 456124.4,
+    "median_kb": 107049.0,
+    "min_kb": 66.0,
+    "max_kb": 5777484.0
+  },
+  "activityStats": {
+    "mean_issues": 13231.9,
+    "median_issues": 3153.0,
+    "mean_pull_requests": 11743.0,
+    "median_pull_requests": 3727.5,
+    "mean_commits": 35440.9
+  }
+}

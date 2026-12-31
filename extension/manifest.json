@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "RepoGlance — Repository Complexity & Health Card",
+  "version": "1.0.0",
+  "description": "Every Repository Has a Story. Discover Its Health. Displays an instant health scorecard for GitHub repositories.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://github.com/*",
+    "https://api.github.com/*",
+    "http://localhost:5001/*",
+    "http://127.0.0.1:5001/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "RepoGlance"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://github.com/*/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_end"
+    }
+  ]
+}
